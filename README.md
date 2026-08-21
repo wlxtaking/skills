@@ -2,6 +2,8 @@
 
 八达通相关 Agent Skills（给 Cursor / WorkBuddy 用）。
 
+**环境安装（Windows / Mac 完整步骤）：见 [INSTALL.md](./INSTALL.md)**
+
 ## 目录
 
 | 目录 | 说明 | 依赖 MCP |
