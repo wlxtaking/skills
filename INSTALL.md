@@ -13,6 +13,9 @@ MCP 需要两套运行时：
 仓库 / Skill：https://github.com/wlxtaking/skills  
 MCP npm 包：https://www.npmjs.com/package/@takingwang/website-mcp
 
+更完整的对外文档与本文件同步维护于 GitHub：  
+https://github.com/wlxtaking/skills/blob/main/INSTALL.md
+
 ---
 
 ## 一、Windows 安装环境
@@ -115,14 +118,7 @@ npx skills add wlxtaking/skills --skill bdt-website -g -y --agent codebuddy
 
 ## 四、配置 MCP
 
-### Windows（WorkBuddy / Cursor）
-
-配置文件常见位置：
-
-- `C:\Users\<用户名>\.codebuddy\.mcp.json`
-- 或项目下 `.mcp.json`
-
-写入：
+### Windows
 
 ```json
 {
@@ -134,7 +130,7 @@ npx skills add wlxtaking/skills --skill bdt-website -g -y --agent codebuddy
         "-y",
         "--registry",
         "https://registry.npmjs.org/",
-        "@takingwang/website-mcp@0.1.3"
+        "@takingwang/website-mcp@0.1.4"
       ],
       "env": {
         "BDT_ERP_BASE_URL": "https://erptestdev.8dt.com/supply/",
@@ -150,16 +146,9 @@ npx skills add wlxtaking/skills --skill bdt-website -g -y --agent codebuddy
 }
 ```
 
-注意：Windows 用 **`npx.cmd`**。
+Windows 用 **`npx.cmd`**。配置文件常见：`%USERPROFILE%\.codebuddy\.mcp.json`
 
-### Mac（WorkBuddy / Cursor）
-
-配置文件常见位置：
-
-- `~/.codebuddy/.mcp.json`
-- 或项目下 `.mcp.json`
-
-写入：
+### Mac
 
 ```json
 {
@@ -171,7 +160,7 @@ npx skills add wlxtaking/skills --skill bdt-website -g -y --agent codebuddy
         "-y",
         "--registry",
         "https://registry.npmjs.org/",
-        "@takingwang/website-mcp@0.1.3"
+        "@takingwang/website-mcp@0.1.4"
       ],
       "env": {
         "BDT_ERP_BASE_URL": "https://erptestdev.8dt.com/supply/",
@@ -188,98 +177,31 @@ npx skills add wlxtaking/skills --skill bdt-website -g -y --agent codebuddy
 }
 ```
 
-注意：Mac 用 **`npx`**（不是 `npx.cmd`），并建议带上 `PATH`。
-
-密钥向管理员索取；不要提交到公开仓库。
+Mac 用 **`npx`**，建议带 `PATH`。配置文件常见：`~/.codebuddy/.mcp.json`
 
 ---
 
-## 五、启动与验证
+## 五、验证
 
-1. **完全退出**并重新打开 WorkBuddy / Cursor  
-2. MCP 管理里找到 `bdt-website` → 点 **重连**  
-3. 第一次启动可能要 **1～2 分钟**（下载包、装 Python 依赖）  
-4. 成功后状态为可用（无红点 / 无 Connection closed）
+1. 重启客户端 → MCP 里对 `bdt-website` 点重连  
+2. 首次可能等 1～2 分钟  
+3. 对话试：「帮我查询资讯栏目」
 
-### 终端自测（可选但推荐）
-
-**Windows PowerShell：**
-
-```powershell
-$env:BDT_ERP_BASE_URL="https://erptestdev.8dt.com/supply/"
-$env:BDT_ERP_SECRET="你的secret"
-$env:BDT_ERP_CLIENT_ID="你的clientId"
-$env:BDT_ERP_CU_ID="你的cuId"
-$env:BDT_ERP_USER_ID="你的userId"
-$env:BDT_ERP_DC="你的dc"
-
-npx -y --registry https://registry.npmjs.org/ @takingwang/website-mcp@0.1.3
-```
-
-**Mac 终端：**
+终端自测：
 
 ```bash
-export BDT_ERP_BASE_URL="https://erptestdev.8dt.com/supply/"
-export BDT_ERP_SECRET="你的secret"
-export BDT_ERP_CLIENT_ID="你的clientId"
-export BDT_ERP_CU_ID="你的cuId"
-export BDT_ERP_USER_ID="你的userId"
-export BDT_ERP_DC="你的dc"
-
-npx -y --registry https://registry.npmjs.org/ @takingwang/website-mcp@0.1.3
+npx -y --registry https://registry.npmjs.org/ @takingwang/website-mcp@0.1.4
 ```
 
-- 正常：进程一直挂着不退出 → `Ctrl+C` 结束  
-- 异常：立刻退出并打印报错 → 把报错发给管理员  
-
-对话里可试：「帮我查询资讯栏目」。
+（先 export / 设置好 `BDT_ERP_*` 环境变量）
 
 ---
 
-## 六、常见问题
+## 六、常见问题速查
 
 | 现象 | 处理 |
 |------|------|
-| `Connection closed` | 检查 `node`、`python`/`python3`/`py -3` 是否在终端可用；Mac 确认 `env.PATH`；重连并多等一会儿 |
-| Windows 用了 `npx` 失败 | 改成 `npx.cmd` |
-| Mac 用了 `npx.cmd` | 改成 `npx` |
-| 找不到 python | Windows 重装并勾选 PATH，或用 `py -3`；Mac 执行 `brew install python@3.12` |
-| 第一次很慢 | 正常，在装依赖；不要立刻判定失败 |
-| 不建议 | 把本地拷贝的文件夹路径写进 `args`（尤其 Mac GUI 下容易挂）；优先用 npm 包名 |
-
----
-
-## 七、给管理员的检查清单（对方装完可对照）
-
-对方发你这几条命令的输出即可判断：
-
-**Windows：**
-
-```powershell
-node -v
-npm -v
-python --version
-py -3 --version
-```
-
-**Mac：**
-
-```bash
-node -v
-npm -v
-python3 --version
-which node
-which python3
-```
-
----
-
-## 八、最短转发版
-
-> 1. 装 **Node.js LTS** 和 **Python 3.10+**（Mac：`brew install node python@3.12`）  
-> 2. 装 Skill：`npx skills add wlxtaking/skills --skill bdt-website -g -y`  
-> 3. 配置 MCP：用 `@takingwang/website-mcp@0.1.3`  
->    - Windows：`command` 用 `npx.cmd`  
->    - Mac：`command` 用 `npx`，并加 Homebrew 的 `PATH`  
-> 4. 重启客户端，MCP 点重连，首次等 1～2 分钟  
-> 5. 文档与示例：https://github.com/wlxtaking/skills  
+| Connection closed | 检查 Node + Python 都已装好且在终端可用 |
+| Windows | 必须用 `npx.cmd` |
+| Mac | 必须用 `npx`，不要用本地文件夹路径 |
+| 找不到 python | Windows 勾选 PATH 或用 `py -3`；Mac `brew install python@3.12` |

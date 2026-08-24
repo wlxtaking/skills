@@ -7,7 +7,7 @@
         "-y",
         "--registry",
         "https://registry.npmjs.org/",
-        "@takingwang/website-mcp@0.1.3"
+        "@takingwang/website-mcp@0.1.4"
       ],
       "env": {
         "BDT_ERP_BASE_URL": "https://erptestdev.8dt.com/supply/",
