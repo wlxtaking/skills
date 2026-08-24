@@ -1,0 +1,38 @@
+{
+  "name": "@takingwang/website-mcp",
+  "version": "0.1.4",
+  "description": "Yonglitong Badatong (八达通) ERP website MCP — save news / dataItem via saveByMap",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "bdt-website-mcp": "bin/cli.js",
+    "website-mcp": "bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "src/bdt_website_mcp/*.py",
+    "pyproject.toml",
+    "README.md",
+    ".env.example"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "bdt",
+    "8dt",
+    "website",
+    "cms",
+    "cursor"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "start": "node ./bin/cli.js",
+    "mcp": "node ./bin/cli.js"
+  }
+}
